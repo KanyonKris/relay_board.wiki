@@ -15,7 +15,7 @@ Use your web browser to connect to OSPi running on your Raspberry Pi. After logg
 
 **Active:** Select **Low** if your relays are activated (switched on) by taking the input low (0 Volts). Select **High** if the Raspberry Pi should change it's output (input of the relay board) from low to high (3.3 Volts).
 
-**IMPORTANT:** If **Active** is changed, **Relay channels** will be set to 1 to prevent all the relays being switched on, and possibly damaging the power supply. After verifying that the first relay is off, return to this page and set Relay channels to the correct number.
+**IMPORTANT:** If **Active** is changed, **Relay channels** will be set to 1 to prevent all the relays being switched on, and possibly damaging the power supply (see the wiring section below for more information). After verifying that the first relay is off, return to the **Settings** page and set **Relay channels** to the correct number.
 
 ## Relay Boards
 Many relay boards are capable of being driven by a Raspberry Pi to turn sprinkler valves on. They are commonly available with 1, 2, 4, 8 and 16 channels.
@@ -27,7 +27,7 @@ Boards with mechanical relays are the least expensive option and work fine. Mech
 
 **3.3 Volt Capable** - The relay board must have circuitry that amplifies the 3.3 Volt output from the Raspberry Pi into enough power to activate the relay coil. Few relay boards for sale state that they can be driven by 3.3 Volts. Many relay boards are advertised as having 5 Volt inputs or Arduino compatible (Arduinos have 5 Volt outputs) and most of the time these will work with the 3.3 Volt output of the Raspberry Pi.
 
-**Power In** - Most boards have an power input (usually labeled Vcc) used to energize the coils and power the amplification and protection circuits. The relatively weak outputs of the Raspberry Pi can't provide enough power to activate the relay. make sure the relay board has a power input and ground connection.
+**Power In** - Most boards have a power input (usually labeled VCC) used to run the amplification / protection circuits and energize the relay coils. The relatively weak outputs of the Raspberry Pi can't provide enough power to activate the relay. Make sure the relay board has power (VCC) and ground (GND) inputs.
 
 **Load Rating** - The switch output of the relay must be capable of handling the electrical current, or load, of the sprinkler valve. A typical sprinkler valve will activate with 0.2 Amps of 24 Volt AC power, so the relay must be able to handle this load. To be safe I recommend relays that can switch at least 0.5 Amps. Most relay boards use 10 Amp relays.
 
@@ -45,11 +45,15 @@ Boards with mechanical relays are the least expensive option and work fine. Mech
 Boards with SSRs can be used but they are more expensive. SSRs use only electronic components (like transistors) to switch the load so they have no mechanical switch which may wear out. SSRs are a good choice when switching frequently, like many times a day or hour. Mechanical relays will handle years of typical sprinkler switching, but if you'd like higher reliability, go with SSR boards. I haven't tried any SSR boards so have no examples.
 
 ## Wiring
-There are two sets of wiring:
+There are two wiring steps:
 - Connect the relay board(s) to the Raspberry Pi
-- Connect the relay board(s) to the sprinkler valves and power (usually 24 Volts AC)
+- Connect the relay board(s) to the sprinkler valves and power
 
-The diagram below shows how to connect two relay boards (first an 8 channel board, then a 4 channel board) to the Raspberry Pi to control up to 12 sprinkler valves. Connect VCC (power in) of the relay board(s) to the 5 Volt output (pins 2 and 3) of the Raspberry Pi. Connect GND to of the relay board(s) to Ground (pins 6, 9, 14, 20 or 25) of the Raspberry Pi. Then connect the inputs of the relay board(s) to the outputs of the Raspberry Pi in this order:
+The diagram below shows how to connect two relay boards (first an 8 channel board, then a 4 channel board) to the Raspberry Pi to control up to 12 sprinkler valves.
+1. Connect VCC (power in) of the relay board(s) to the 5 Volt output (pins 2 and 3) of the Raspberry Pi.
+**WARNING:** The maximum permitted current draw from the Raspberry Pi 5 Volt pins is the USB input current minus any current draw from the rest of the board. For example, a typical USB power supply is 1 Amp - 0.7 Amps for the Raspberry Pi = 0.3 Amps for the 5 Volt output. If the maximum permitted current is exceeded (in the example, 0.3 Amps) it will cause the Raspberry Pi to shutdown. Any USB devices are plugged into the Raspberry Pi will take away from the 5 Volt current available (for example, a USB WiFi device uses around 0.15 Amps).  Typically turning on a relay draws 0.07 Amps. The plugin provides some protection by reducing the number of relay channels when **Active** is changed (see **Plugin Settings** above). You are strongly encouraged to 
+2. Connect GND of the relay board(s) to Ground of the Raspberry Pi (pins 6, 9, 14, 20 or 25).
+3. Connect the inputs of the relay board(s) to the outputs of the Raspberry Pi in this order shown below. Jumper wires or [jumper ribbon cables](http://www.adafruit.com/products/793?gclid=CjwKEAiAmaanBRCIt4364e2d6yUSJAA9VXTUu1ETOcTqlyab2YzOKsF5vKEpXnZ4v3wjhtPBe-A9hRoCZ5Dw_wcB) work well for making these connections.
 
 > *Relay - P1**  
 > 1 - 11  
