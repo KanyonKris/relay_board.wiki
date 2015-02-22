@@ -49,25 +49,25 @@ There are two sets of wiring:
 - Connect the relay board(s) to the Raspberry Pi
 - Connect the relay board(s) to the sprinkler valves and power (usually 24 Volts AC)
 
-The diagram below show how to connect two relay boards (first an 8 channel board, then a 4 channel board) to the Raspberry Pi to control up to 12 sprinkler valves.
+The diagram below shows how to connect two relay boards (first an 8 channel board, then a 4 channel board) to the Raspberry Pi to control up to 12 sprinkler valves. Connect VCC (power in) of the relay board(s) to the 5 Volt output (pins 2 and 3) of the Raspberry Pi. Connect GND to of the relay board(s) to Ground (pins 6, 9, 14, 20 or 25) of the Raspberry Pi. Then connect the inputs of the relay board(s) to the outputs of the Raspberry Pi in this order:
+
+> *Relay - P1**  
+> 1 - 11  
+> 2 - 12  
+> 3 - 13  
+> 4 - 15  
+> 5 - 16  
+> 6 - 18  
+> 7 - 22  
+> 8 - 7  
+> 9 - 3  
+> 10 - 5  
+> 11 - 24  
+> 12 - 26  
 
 ![Relay Board Wiring Diagram](https://dl.dropboxusercontent.com/u/9526908/relay_board/RelayWiringDiagram.png)
 
 The relays should be connected to the P1 header on the Raspberry Pi in this order:
-
-**Relay - P1**
-1 - 11
-2 - 12
-3 - 13
-4 - 15
-5 - 16
-6 - 18
-7 - 22
-8 - 7
-9 - 3
-10 - 5
-11 - 24
-12 - 26     
 
 Connect the sprinkler valves and power to the relay board as shown in the diagram below. Connect one wire of the 24 Volt AC power supply to one wire of all the sprinkler valves.  Connect the other power supply wire to the common terminal (usually the center) of all of the relays. Then connect each sprinkler valve to each relay.
 
