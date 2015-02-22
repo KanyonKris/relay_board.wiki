@@ -45,17 +45,16 @@ Boards with mechanical relays are the least expensive option and work fine. Mech
 Boards with SSRs can be used but they are more expensive. SSRs use only electronic components (like transistors) to switch the load so they have no mechanical switch which may wear out. SSRs are a good choice when switching frequently, like many times a day or hour. Mechanical relays will handle years of typical sprinkler switching, but if you'd like higher reliability, go with SSR boards. I haven't tried any SSR boards so have no examples.
 
 ## Wiring
-There are two wiring steps:
-- Connect the relay board(s) to the Raspberry Pi
-- Connect the relay board(s) to the sprinkler valves and power
+There are two wiring steps: Connecting the relay board(s) to the Raspberry Pi, and connecting the relay board(s) to the sprinkler valves and power.
 
-The diagram below shows how to connect two relay boards (first an 8 channel board, then a 4 channel board) to the Raspberry Pi to control up to 12 sprinkler valves.
-1. Connect VCC (power in) of the relay board(s) to the 5 Volt output (pins 2 and 3) of the Raspberry Pi.
-**WARNING:** The maximum permitted current draw from the Raspberry Pi 5 Volt pins is the USB input current minus any current draw from the rest of the board. For example, a typical USB power supply is 1 Amp - 0.7 Amps for the Raspberry Pi = 0.3 Amps for the 5 Volt output. If the maximum permitted current is exceeded (in the example, 0.3 Amps) it will cause the Raspberry Pi to shutdown. Any USB devices are plugged into the Raspberry Pi will take away from the 5 Volt current available (for example, a USB WiFi device uses around 0.15 Amps).  Typically turning on a relay draws 0.07 Amps. The plugin provides some protection by reducing the number of relay channels when **Active** is changed (see **Plugin Settings** above). You are strongly encouraged to 
-2. Connect GND of the relay board(s) to Ground of the Raspberry Pi (pins 6, 9, 14, 20 or 25).
-3. Connect the inputs of the relay board(s) to the outputs of the Raspberry Pi in this order shown below. Jumper wires or [jumper ribbon cables](http://www.adafruit.com/products/793?gclid=CjwKEAiAmaanBRCIt4364e2d6yUSJAA9VXTUu1ETOcTqlyab2YzOKsF5vKEpXnZ4v3wjhtPBe-A9hRoCZ5Dw_wcB) work well for making these connections.
+### Raspberry Pi wiring
+The diagram below shows an example of two relay boards (first an 8 channel board, then a 4 channel board) connected to a Raspberry Pi to control up to 12 sprinkler valves.
 
-> *Relay - P1**  
+![Relay Board Wiring Diagram](https://dl.dropboxusercontent.com/u/9526908/relay_board/RelayWiringDiagram.png)
+
+**Step 1** Connect the inputs of the relay board(s) to the outputs of the Raspberry Pi (the 26 pin header labeled P1) in the order shown below. Jumper wires or [jumper ribbon cables](http://www.adafruit.com/products/793?gclid=CjwKEAiAmaanBRCIt4364e2d6yUSJAA9VXTUu1ETOcTqlyab2YzOKsF5vKEpXnZ4v3wjhtPBe-A9hRoCZ5Dw_wcB) work well for making these connections.
+
+> **Relay - P1**  
 > 1 - 11  
 > 2 - 12  
 > 3 - 13  
@@ -69,13 +68,24 @@ The diagram below shows how to connect two relay boards (first an 8 channel boar
 > 11 - 24  
 > 12 - 26  
 
-![Relay Board Wiring Diagram](https://dl.dropboxusercontent.com/u/9526908/relay_board/RelayWiringDiagram.png)
+**Step 2** Connect GND of the relay board(s) to Ground of the Raspberry Pi (pins 6, 9, 14, 20 or 25).
 
-The relays should be connected to the P1 header on the Raspberry Pi in this order:
+**Step 3** Connect VCC (power in) of the relay board(s) to the 5 Volt output (pins 2 and 3) of the Raspberry Pi.
 
-Connect the sprinkler valves and power to the relay board as shown in the diagram below. Connect one wire of the 24 Volt AC power supply to one wire of all the sprinkler valves.  Connect the other power supply wire to the common terminal (usually the center) of all of the relays. Then connect each sprinkler valve to each relay.
+**WARNING:** The maximum permitted current draw from the Raspberry Pi 5 Volt pins is the USB input current minus any current draw from the rest of the board and connected USB devices. For example, a typical USB power supply is 1 Amp - 0.7 Amps for the Raspberry Pi = 0.3 Amps for the 5 Volt output. If the maximum permitted current is exceeded it will cause the Raspberry Pi to shutdown. Any USB devices plugged into the Raspberry Pi will take away from the maximum permitted current (for example, a USB WiFi device uses around 0.15 Amps, leaving 0.15 Amps for the relay board). For most relay boards, each relay draws 0.07 Amps when switched on.  
+The plugin provides some protection by reducing the number of relay channels when **Active** is changed (see **Plugin Settings** above). Before connecting any relay boards, set the plugin to 1 Relay channel to be sure at most only 1 relay will turn on while you get things setup.  
+OSPi defaults to sequential mode which means only one station (relay) is on at a time. If sequential mode is disabled, you must be very careful not to exceed the maximum permitted current. If you need to have more than one relay on at a time, you could use a USB power supply capable of higher current output, or use a separate 5 Volt power supply that only powers the relay board(s).
+
+### Sprinkler Valve wiring
+Connect the sprinkler valves and power to the relay board as shown in the diagram below.
 
 ![Sprinkler valve wiring](https://dl.dropboxusercontent.com/u/9526908/relay_board/SprinklerValveWiring.png)
+
+**Step 1** Connect one wire of the 24 Volt AC power supply to one wire of all the sprinkler valves.
+
+**Step 2** Connect the other power supply wire to the common terminal (usually the center) of all of the relays.
+
+**Step 3** Connect each sprinkler valve to each relay.
 
 ## Tips
 - If the Raspberry Pi is connected to a relay board and the relay_board plugin is disabled and the software restarted with a station is set to on, three relays will be turned on and stay on.
