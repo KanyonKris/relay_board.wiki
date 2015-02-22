@@ -74,7 +74,7 @@ _**TIP:** Connect only the first relay and make sure everything works properly, 
 **Step 3** Connect VCC (power in) of the relay board(s) to the 5 Volt output (pins 2 and 3) of the Raspberry Pi.
 
 **WARNING:** The maximum permitted current draw from the Raspberry Pi 5 Volt pins is the USB input current minus any current draw from the rest of the board and connected USB devices. For example, a typical USB power supply is 1 Amp - 0.7 Amps for the Raspberry Pi = 0.3 Amps for the 5 Volt output. If the maximum permitted current is exceeded it will cause the Raspberry Pi to shutdown. Any USB devices plugged into the Raspberry Pi will take away from the maximum permitted current (for example, a USB WiFi device uses around 0.15 Amps, leaving 0.15 Amps for the relay board). For most relay boards, each relay draws 0.07 Amps when switched on.  
-The plugin provides some protection by reducing the number of relay channels when **Active** is changed (see **Plugin Settings** above). Before connecting any relay boards, set the plugin to 1 Relay channel to be sure at most only 1 relay will turn on while you get things setup.  
+The plugin provides some protection by reducing the number of relay channels when **Active** is changed (see **Plugin Settings** above). Before connecting any relay boards, set the plugin to 1 Relay channel to be sure at most only 1 relay will turn on while you get things setup. Be sure the plugin is enabled, if it is not enabled the OSPi program will default to OpenSprinkler board mode which will cause 3 relays to be activated if a relay board is connected.  
 OSPi defaults to sequential mode which means only one station (relay) is on at a time. If sequential mode is disabled (in OSPi: Options, Station Handling), you must be very careful not to exceed the maximum permitted current. If you need to have more than one relay on at a time, you could use a USB power supply capable of higher current output, or use a separate 5 Volt power supply that only powers the relay board(s).
 
 ### Sprinkler Valve wiring
@@ -88,6 +88,3 @@ Connect the sprinkler valves and power to the relay board as shown in the diagra
 
 **Step 3** Connect each sprinkler valve to the normally open terminal of each relay (blue, yellow, violet and orange wires in diagram above). When the Raspberry Pi activates a relay, the normally open terminal is connected to the common terminal to turn the sprinkler valve on. The normally open terminal is usually on the left, but it's a good idea to verify with a multi-meter. The other terminal is normally closed and is connected to the common terminal until the relay is activated, then it becomes open.  
 _**TIP:** Connect only the first relay and make sure everything works properly, then connect the rest of the relays._
-
-## Tips
-- If the Raspberry Pi is connected to a relay board and the relay_board plugin is disabled and the software restarted with a station is set to on, three relays will be turned on and stay on.
