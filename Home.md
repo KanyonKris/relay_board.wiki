@@ -4,7 +4,7 @@ The relay_board plugin for [OSPi](http://dan-in-ca.github.io/OSPi/) allows you t
 - Inexpensive relay boards reduce the cost of building your sprinkler controller
 
 ## Installation
-The easiest way to install the relay_board plugin is the Plugin Manager in versions of OSPi newer than 2.2.28. Connect to OSPi with your web browser then select the **Plugin** menu and select **Manage Plugins**, then select the **Brows More Plugins** button. Find relay_board in the list and check the box on the right and select the **Install** button.
+The easiest way to install the relay_board plugin is to use the Plugin Manager in OSPi (version 2.2.28 or newer). Connect to OSPi with your web browser then select the **Plugin** menu and select **Manage Plugins**, then select the **Brows More Plugins** button. Find relay_board in the list and check the box on the right and select the **Install** button.
 
 To install the plugin manually, download it from the [OSPi Plugin Repository](https://github.com/Dan-in-CA/ospi_plugins) and copy the `relay_board.py` and manifest files into the OSPi/plugins directory, then copy the `relay_board.html` file to the OSPi/templates directory. 
 
@@ -39,13 +39,13 @@ Boards with mechanical relays are the least expensive option and work fine. Mech
 
 **[Keyes funduino relay board](http://www.dx.com/p/arduino-compatible-4-channel-relay-shield-module-144762)** - This 4 channel relay board meets all the requirements above. It is active high, meaning a relay is switched on when the Raspberry Pi output changes from 0 Volts to 3.3 Volts. I particularly like how the indicator LEDs are powered by external power (Vcc) and not the Raspberry Pi output signal like some boards. There is also an [8 channel version](http://www.dx.com/p/keyes-8-channel-relay-expansion-module-w-optocoupler-isolation-red-blue-209453). [Schematic](http://electronicapagina.com/)
 
-**[SainSmart relay board](http://www.sainsmart.com/arduino/arduino-components/relays/4-channel-5v-relay-module-for-pic-arm-avr-dsp-arduino-msp430-ttl-logic.html)** - This 4 channel relay board meets most of the requirements above. It is active low, meaning a relay is switched on when the Raspberry Pi output changes from 3.3 Volts to 0 Volts. The indicator LEDs are powered by the Raspberry Pi output signal, which isn't ideal but it works. There is also an [8 channel version](http://www.sainsmart.com/arduino/arduino-components/relays/8-channel-dc-5v-relay-module-for-arduino-pic-arm-dsp-avr-msp430-ttl-logic.html). [Schematic](http://1.bp.blogspot.com/-IEFq8WDTNsU/UOrJ_zfS5bI/AAAAAAAAAlY/TlDCtwJq2yQ/s1600/sainrelay.PNG)
+**[SainSmart relay board](http://www.sainsmart.com/arduino/arduino-components/relays/4-channel-5v-relay-module-for-pic-arm-avr-dsp-arduino-msp430-ttl-logic.html)** - This 4 channel relay board meets most of the requirements above. It is active low, meaning a relay is switched on when the Raspberry Pi output changes from 3.3 Volts to 0 Volts. The indicator LEDs are powered by the Raspberry Pi output signal, which isn't ideal but it works. There have been reports of the LEDs on these boards (SainSmart) degrading over time to the point where they prevent the  relay from activating - the fix is to either replace the LED or solder a wire jumper over it. There is also an [8 channel version](http://www.sainsmart.com/arduino/arduino-components/relays/8-channel-dc-5v-relay-module-for-arduino-pic-arm-dsp-avr-msp430-ttl-logic.html). [Schematic](http://1.bp.blogspot.com/-IEFq8WDTNsU/UOrJ_zfS5bI/AAAAAAAAAlY/TlDCtwJq2yQ/s1600/sainrelay.PNG)
 
 ## Solid State Relay (SSR) Boards
 Boards with SSRs can be used but they are more expensive. SSRs use only electronic components (like transistors) to switch the load so they have no mechanical switch which may wear out. SSRs are a good choice when switching frequently, like many times a day or hour. Mechanical relays will handle years of typical sprinkler switching, but if you'd like higher reliability, go with SSR boards. I haven't tried any SSR boards so have no examples.
 
 ## Wiring
-There are two phases of wiring:
+There are two sets of wiring:
 - Connect the relay board(s) to the Raspberry Pi
 - Connect the relay board(s) to the sprinkler valves and power (usually 24 Volts AC)
 
@@ -53,6 +53,25 @@ The diagram below show how to connect two relay boards (first an 8 channel board
 
 ![Relay Board Wiring Diagram](https://dl.dropboxusercontent.com/u/9526908/relay_board/RelayWiringDiagram.png)
 
+The relays should be connected to the P1 header on the Raspberry Pi in this order:
+
+**Relay - P1**
+1 - 11
+2 - 12
+3 - 13
+4 - 15
+5 - 16
+6 - 18
+7 - 22
+8 - 7
+9 - 3
+10 - 5
+11 - 24
+12 - 26     
+
+Connect the sprinkler valves and power to the relay board as shown in the diagram below. Connect one wire of the 24 Volt AC power supply to one wire of all the sprinkler valves.  Connect the other power supply wire to the common terminal (usually the center) of all of the relays. Then connect each sprinkler valve to each relay.
+
+![Sprinkler valve wiring](https://dl.dropboxusercontent.com/u/9526908/relay_board/SprinklerValveWiring.png)
+
 ## Tips
-- If the Pi is connected to a relay board and the relay_board plugin is disabled, the software restarted, and a station is set to on, three relays will be turned on and stay on.
-- LEDs on some relay boards (SainSmart) degrade and prevent relay from activating (Fix is to either replace the LED or solder a wire jumper over it)
+- If the Raspberry Pi is connected to a relay board and the relay_board plugin is disabled and the software restarted with a station is set to on, three relays will be turned on and stay on.
