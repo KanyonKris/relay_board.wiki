@@ -11,6 +11,8 @@ To install the plugin manually, download it from the [OSPi Plugin Repository](ht
 ## Plugin Settings
 Use your web browser to connect to OSPi running on your Raspberry Pi. After logging in, select the **Plugins** menu then select **Relay Board**.
 
+![Web page screen shot](https://github.com/KanyonKris/relay_board/blob/master/Docs/RelayScreen.png)
+
 **Relay channels:** From the drop-down list select the total number of relay channels you have connected. Often this is just one relay board but you can use as many boards as you want up to 12 total channels. 
 
 **Active:** Select **Low** if your relays are activated (switched on) by taking the input low (0 Volts). Select **High** if the Raspberry Pi should change it's output (input of the relay board) from low to high (3.3 Volts).
