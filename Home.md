@@ -52,7 +52,7 @@ There are two wiring steps: Connecting the relay board(s) to the Raspberry Pi, a
 ### Raspberry Pi wiring
 The diagram below shows an example of two relay boards (first an 8 channel board, then a 4 channel board) connected to a Raspberry Pi to control up to 12 sprinkler valves.
 
-![Relay Board Wiring Diagram](https://dl.dropboxusercontent.com/u/9526908/relay_board/RelayWiringDiagram.png)
+![Relay Board Wiring Diagram](https://github.com/KanyonKris/relay_board/blob/master/Docs/RelayWiringDiagram.png)
 
 **Step 1** Connect the inputs of the relay board(s) to the outputs of the Raspberry Pi (the 26 pin header labeled P1) in the order shown below. Jumper wires or [jumper ribbon cables](http://www.adafruit.com/products/793?gclid=CjwKEAiAmaanBRCIt4364e2d6yUSJAA9VXTUu1ETOcTqlyab2YzOKsF5vKEpXnZ4v3wjhtPBe-A9hRoCZ5Dw_wcB) work well for making these connections.  
 _**TIP:** Connect only the first relay and make sure everything works properly, then connect the rest of the relays._
@@ -82,7 +82,7 @@ OSPi defaults to sequential mode which means only one station (relay) is on at a
 ### Sprinkler Valve wiring
 Connect the sprinkler valves and power to the relay board as shown in the diagram below.
 
-![Sprinkler valve wiring](https://dl.dropboxusercontent.com/u/9526908/relay_board/SprinklerValveWiring.png)
+![Sprinkler valve wiring](https://github.com/KanyonKris/relay_board/blob/master/Docs/SprinklerValveWiring.png)
 
 **Step 1** Connect one wire of the 24 Volt AC power supply to one wire of all the sprinkler valves (green wires in diagram above). Usually the sprinkler valves are together in a box and one wire from each sprinkler valve is connected together (often with a wire nut or crimp connector) with a single wire that is run from the valves back to the sprinkler controller.
 
