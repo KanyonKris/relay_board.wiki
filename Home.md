@@ -1,15 +1,15 @@
 ## About relay_board
-The relay_board plugin for [OSPi](http://dan-in-ca.github.io/OSPi/) allows you to use one or more relay boards to control sprinkler valves. Some features:
+The relay_board plugin for [SIP](http://dan-in-ca.github.io/SIP/) allows you to use one or more relay boards to control sprinkler valves. Some features:
 - Control up to 12 stations
 - Inexpensive relay boards reduce the cost of building your sprinkler controller
 
 ## Installation
-The easiest way to install the relay_board plugin is to use the plugin manager in OSPi (version 2.2.28 or newer). Connect to OSPi with your web browser then select the **Plugin** menu and select **Manage Plugins**, then select the **Browse More Plugins** button. Find relay_board in the list and check the box on the right and select the **Install** button. Go back to **Manage Plugins**, find relay_board in the list and check the box to the right to enable it then select the **Update Enabled** button. 
+The easiest way to install the relay_board plugin is to use the plugin manager in SIP (version 2.2.28 or newer). Connect to SIPi with your web browser then select the **Plugin** menu and select **Manage Plugins**, then select the **Browse More Plugins** button. Find relay_board in the list and check the box on the right and select the **Install** button. Go back to **Manage Plugins**, find relay_board in the list and check the box to the right to enable it then select the **Update Enabled** button. 
 
-To install the plugin manually, download it from the [OSPi Plugin Repository](https://github.com/Dan-in-CA/ospi_plugins) and copy the `relay_board.py` file into the OSPi/plugins directory, then copy the `relay_board.html` file to the OSPi/templates directory. 
+To install the plugin manually, download it from the [SIP Plugin Repository](https://github.com/Dan-in-CA/SIP_plugins) and copy the `relay_board.py` file into the SIP/plugins directory, then copy the `relay_board.html` file to the SIP/templates directory. 
 
 ## Plugin Settings
-Use your web browser to connect to OSPi running on your Raspberry Pi. After logging in, select the **Plugins** menu then select **Relay Board**.
+Use your web browser to connect to SIP running on your Raspberry Pi. After logging in, select the **Plugins** menu then select **Relay Board**.
 
 ![Web page screen shot](https://github.com/KanyonKris/relay_board/blob/master/Docs/RelayScreen.png)
 
@@ -76,8 +76,8 @@ _**TIP:** Connect only the first relay and make sure everything works properly, 
 **Step 3** Connect VCC (power in) of the relay board(s) to the 5 Volt output (pins 2 and 3) of the Raspberry Pi.
 
 **WARNING:** The maximum permitted current draw from the Raspberry Pi 5 Volt pins is the USB input current minus any current draw from the rest of the board and connected USB devices. For example, a typical USB power supply is 1 Amp - 0.7 Amps for the Raspberry Pi = 0.3 Amps for the 5 Volt output. If the maximum permitted current is exceeded it will cause the Raspberry Pi to shutdown. Any USB devices plugged into the Raspberry Pi will take away from the maximum permitted current (for example, a USB WiFi device uses around 0.15 Amps, leaving 0.15 Amps for the relay board). For most relay boards, each relay draws 0.07 Amps when switched on.  
-The plugin provides some protection by reducing the number of relay channels when **Active** is changed (see **Plugin Settings** above). Before connecting any relay boards, set the plugin to 1 Relay channel to be sure at most only 1 relay will turn on while you get things setup. Be sure the plugin is enabled, if it is not enabled the OSPi program will default to OpenSprinkler board mode which will cause 3 relays to be activated if a relay board is connected.  
-OSPi defaults to sequential mode which means only one station (relay) is on at a time. If sequential mode is disabled (in OSPi: Options, Station Handling), you must be very careful not to exceed the maximum permitted current. If you need to have more than one relay on at a time, you could use a USB power supply capable of higher current output, or use a separate 5 Volt power supply that only powers the relay board(s).
+The plugin provides some protection by reducing the number of relay channels when **Active** is changed (see **Plugin Settings** above). Before connecting any relay boards, set the plugin to 1 Relay channel to be sure at most only 1 relay will turn on while you get things setup. Be sure the plugin is enabled, if it is not enabled the SIP program will default to OpenSprinkler board mode which will cause 3 relays to be activated if a relay board is connected.  
+SIP defaults to sequential mode which means only one station (relay) is on at a time. If sequential mode is disabled (in SIP: Options, Station Handling), you must be very careful not to exceed the maximum permitted current. If you need to have more than one relay on at a time, you could use a USB power supply capable of higher current output, or use a separate 5 Volt power supply that only powers the relay board(s).
 
 ### Sprinkler Valve wiring
 Connect the sprinkler valves and power to the relay board as shown in the diagram below.
