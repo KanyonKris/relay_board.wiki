@@ -4,7 +4,7 @@ The relay_board plugin for [SIP](http://dan-in-ca.github.io/SIP/) allows you to 
 - Inexpensive relay boards reduce the cost of building your sprinkler controller
 
 ## Installation
-The easiest way to install the relay_board plugin is to use the plugin manager in SIP (version 2.2.28 or newer). Connect to SIPi with your web browser then select the **Plugin** menu and select **Manage Plugins**, then select the **Browse More Plugins** button. Find relay_board in the list and check the box on the right and select the **Install** button. Go back to **Manage Plugins**, find relay_board in the list and check the box to the right to enable it then select the **Update Enabled** button. 
+The easiest way to install the relay_board plugin is to use the plugin manager in SIP (version 2.2.28 or newer). Connect to SIP with your web browser then select the **Plugin** menu and select **Manage Plugins**, then select the **Browse More Plugins** button. Find relay_board in the list and check the box on the right and select the **Install** button. Go back to **Manage Plugins**, find relay_board in the list and check the box to the right to enable it then select the **Update Enabled** button. 
 
 To install the plugin manually, download it from the [SIP Plugin Repository](https://github.com/Dan-in-CA/SIP_plugins) and copy the `relay_board.py` file into the SIP/plugins directory, then copy the `relay_board.html` file to the SIP/templates directory. 
 
